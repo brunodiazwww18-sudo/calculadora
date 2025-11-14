@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Negociaciones</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --success-color: #2ecc71;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 15px;
+            font-size: 16px;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .calculator-section {
+            padding: 20px 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: var(--primary-color);
+        }
+        
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 14px 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: var(--transition);
+            background-color: #f9f9f9;
+        }
+        
+        input[type="number"]:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .calculate-btn {
+            background: linear-gradient(to right, var(--secondary-color), #2980b9);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: var(--transition);
+            margin-top: 10px;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calculate-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .results {
+            padding: 20px 15px;
+            background-color: #f8f9fa;
+        }
+        
+        .result-category {
+            margin-bottom: 25px;
+        }
+        
+        .result-category h3 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 10px;
+            border-bottom: 1px solid #eaeaea;
+            align-items: center;
+        }
+        
+        .result-row:last-child {
+            border-bottom: none;
+        }
+        
+        .result-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+        
+        .result-value {
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .positive {
+            color: var(--success-color);
+        }
+        
+        .negative {
+            color: var(--accent-color);
+        }
+        
+        .highlight {
+            background: linear-gradient(to right, #e8f4fc, #d1ecf1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid var(--success-color);
+        }
+        
+        .highlight .result-row {
+            border-bottom: none;
+            padding: 8px 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 15px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        /* Responsive adjustments */
+        @media (min-width: 480px) {
+            .input-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            body {
+                padding: 20px;
+            }
+            
+            .container {
+                max-width: 750px;
+            }
+            
+            .calculator-section, .results {
+                padding: 25px 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result-row {
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        .commission-info {
+            text-align: center;
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Calculadora de Negociaciones</h1>
+            <p class="subtitle">Calcula tus ganancias en operaciones de cambio</p>
+        </header>
+        
+        <main>
+            <section class="calculator-section">
+                <h2 class="section-title">Datos Principales</h2>
+                
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="zelleAmount">Monto Zelle (USD)</label>
+                        <input type="number" id="zelleAmount" value="0" step="0.01" min="0">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="tasaBNB">Tasa BNB (BS)</label>
+                        <input type="number" id="tasaBNB" value="0" step="0.01" min="0">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="tasaZelle">Tasa Zelle (BS)</label>
+                        <input type="number" id="tasaZelle" value="0" step="0.01" min="0">
+                    </div>
+                </div>
+                
+                <div class="commission-info">
+                    <p>Comisiones fijas: Comisión 2% | Ganancia 1 (Albert) 2%</p>
+                </div>
+                
+                <button id="calculateBtn" class="calculate-btn">Calcular Resultados</button>
+            </section>
+            
+            <section class="results">
+                <h2 class="section-title">Resultados</h2>
+                
+                <div class="result-category">
+                    <h3>Comisiones y Ganancias</h3>
+                    
+                    <div class="empty-state" id="emptyState1">
+                        Ingresa los datos y haz clic en Calcular para ver los resultados
+                    </div>
+                    
+                    <div id="results1" style="display: none;">
+                        <div class="result-row">
+                            <span class="result-label">Zelle:</span>
+                            <span class="result-value" id="resultZelle">0.00 USD</span>
+                        </div>
+                        
+                        <div class="result-row">
+                            <span class="result-label">Cliente:</span>
+                            <span class="result-value" id="resultCliente">0.00 USD</span>
+                        </div>
+                        
+                        <div class="result-row">
+                            <span class="result-label">Albert me debe:</span>
+                            <span class="result-value" id="resultAlbert">0.00 USD</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="result-category">
+                    <h3>Conversión a BS y USDT</h3>
+                    
+                    <div class="empty-state" id="emptyState2">
+                        Ingresa los datos y haz clic en Calcular para ver los resultados
+                    </div>
+                    
+                    <div id="results2" style="display: none;">
+                        <div class="result-row">
+                            <span class="result-label">Tasa BNB:</span>
+                            <span class="result-value" id="resultTasaBNB">0.00 BS</span>
+                        </div>
+                        
+                        <div class="result-row">
+                            <span class="result-label">Tasa Zelle:</span>
+                            <span class="result-value" id="resultTasaZelle">0.00 BS</span>
+                        </div>
+                        
+                        <div class="result-row">
+                            <span class="result-label">BS Cliente:</span>
+                            <span class="result-value" id="resultBSCliente">0.00 BS</span>
+                        </div>
+                        
+                        <div class="result-row">
+                            <span class="result-label">BS a cambiar:</span>
+                            <span class="result-value" id="resultBSCambiar">0.00 BS</span>
+                        </div>
+                        
+                        <div class="result-row">
+                            <span class="result-label">USDT:</span>
+                            <span class="result-value" id="resultUSDT">0.00 USDT</span>
+                        </div>
+                        
+                        <div class="highlight">
+                            <div class="result-row">
+                                <span class="result-label">Ganancias:</span>
+                                <span class="result-value" id="resultGanancias">0.00 USD</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Calculadora de Negociaciones</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const calculateBtn = document.getElementById('calculateBtn');
+            const emptyState1 = document.getElementById('emptyState1');
+            const emptyState2 = document.getElementById('emptyState2');
+            const results1 = document.getElementById('results1');
+            const results2 = document.getElementById('results2');
+            const ganancias = document.getElementById('resultGanancias');
+            
+            // Valores fijos de comisiones
+            const comisionPorcentaje = 2;
+            const ganancia1Porcentaje = 2;
+            
+            // Función para formatear números con separadores de miles
+            function formatNumber(num, decimals = 2) {
+                return num.toLocaleString('es-ES', {
+                    minimumFractionDigits: decimals,
+                    maximumFractionDigits: decimals
+                });
+            }
+            
+            // Función principal de cálculo
+            function calculateResults() {
+                // Obtener valores de entrada
+                const zelleAmount = parseFloat(document.getElementById('zelleAmount').value) || 0;
+                const tasaBNB = parseFloat(document.getElementById('tasaBNB').value) || 0;
+                const tasaZelle = parseFloat(document.getElementById('tasaZelle').value) || 0;
+                
+                // Verificar si hay datos para mostrar
+                const hasData = zelleAmount > 0 || tasaBNB > 0 || tasaZelle > 0;
+                
+                if (hasData) {
+                    emptyState1.style.display = 'none';
+                    emptyState2.style.display = 'none';
+                    results1.style.display = 'block';
+                    results2.style.display = 'block';
+                    
+                    // Calcular comisiones y ganancias con valores fijos
+                    const comision = zelleAmount * (comisionPorcentaje / 100);
+                    const ganancia1 = zelleAmount * (ganancia1Porcentaje / 100);
+                    const cliente = zelleAmount;
+                    const albert = zelleAmount - comision - ganancia1;
+                    
+                    // Calcular conversiones
+                    const bsCliente = zelleAmount * tasaZelle;
+                    const bsCambiar = bsCliente * (1 + 0.003); // 0.3%
+                    const usdt = (bsCambiar / tasaBNB) + 0.05;
+                    
+                    // Calcular ganancias (Albert me debe - USDT)
+                    const gananciasValor = albert - usdt;
+                    
+                    // Actualizar resultados
+                    document.getElementById('resultZelle').textContent = formatNumber(zelleAmount) + ' USD';
+                    document.getElementById('resultCliente').textContent = formatNumber(cliente) + ' USD';
+                    document.getElementById('resultAlbert').textContent = formatNumber(albert) + ' USD';
+                    
+                    document.getElementById('resultTasaBNB').textContent = formatNumber(tasaBNB) + ' BS';
+                    document.getElementById('resultTasaZelle').textContent = formatNumber(tasaZelle) + ' BS';
+                    document.getElementById('resultBSCliente').textContent = formatNumber(bsCliente, 2) + ' BS';
+                    document.getElementById('resultBSCambiar').textContent = formatNumber(bsCambiar, 2) + ' BS';
+                    document.getElementById('resultUSDT').textContent = formatNumber(usdt, 2) + ' USDT';
+                    
+                    // Actualizar ganancias con color según si es positiva o negativa
+                    ganancias.textContent = formatNumber(gananciasValor, 2) + ' USD';
+                    if (gananciasValor >= 0) {
+                        ganancias.className = 'result-value positive';
+                    } else {
+                        ganancias.className = 'result-value negative';
+                    }
+                } else {
+                    emptyState1.style.display = 'block';
+                    emptyState2.style.display = 'block';
+                    results1.style.display = 'none';
+                    results2.style.display = 'none';
+                }
+            }
+            
+            // Event listeners
+            calculateBtn.addEventListener('click', calculateResults);
+            
+            // Calcular automáticamente al cambiar cualquier input
+            const inputs = document.querySelectorAll('input[type="number"]');
+            inputs.forEach(input => {
+                input.addEventListener('input', calculateResults);
+            });
+            
+            // Inicializar con estado vacío
+            calculateResults();
+        });
+    </script>
+</body>
+</html>
